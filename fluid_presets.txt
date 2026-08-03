@@ -1,0 +1,98 @@
+FLUID SOLVER PRESETS
+====================
+FluidSolver(N, diff=?, visc=?, dt=0.1)
+
+diff  = how fast density spreads/dissipates outward
+visc  = how thick/resistant the velocity field is (higher = sluggish, holds shape)
+dt    = time step (lower = more stable at high N, higher = faster/more chaotic)
+
+Higher diff blurs the fluid out fast. Higher visc makes motion smooth and slow.
+Both values interact -- a low-visc, low-diff fluid will stay sharp and turbulent.
+
+
+----------------------------------------------------------------------
+REALISTIC FLUIDS
+----------------------------------------------------------------------
+
+Smoke / Air
+  diff=0.0002,  visc=0.00001
+  Light, spreads quickly, wispy trails. Very little resistance to motion.
+
+Ink in Water
+  diff=0.0005,  visc=0.00005
+  Spreads steadily, thin tendrils, low drag. Good for a dye-drop look.
+
+Water
+  diff=0.00005, visc=0.0001
+  Stays coherent, moves fluidly, low diffusion keeps definition sharp.
+
+Oil
+  diff=0.00002, visc=0.02
+  Slower to respond, resists sharp direction changes, blobs stay together.
+
+Honey / Syrup
+  diff=0.00001, visc=0.3
+  Very sluggish, motion lingers and deforms slowly, barely spreads.
+
+Lava
+  diff=0.00001, visc=0.8
+  Extremely thick, almost no spreading, moves in heavy slow masses.
+
+Mud / Sludge
+  diff=0.0001,  visc=0.5
+  Thick but slightly diffuse, smears rather than flows.
+
+
+----------------------------------------------------------------------
+STYLISED / FX EFFECTS
+----------------------------------------------------------------------
+
+Fog / Mist
+  diff=0.008,   visc=0.00001
+  Density bleeds out in every direction almost immediately. No structure.
+
+Fire / Plasma
+  diff=0.005,   visc=0.00002,  dt=0.15
+  Fast diffusion + slight speed-up makes it feel energetic and rising.
+
+Paint Splatter
+  diff=0.00003, visc=0.04
+  Holds shape after injection, spreads very little. Good for bold strokes.
+
+Galaxy / Nebula
+  diff=0.003,   visc=0.00005
+  Soft, billowing, swirling. Let the controller orbit in a slow circle.
+
+Acid / Corrosive
+  diff=0.006,   visc=0.00003
+  Spreads aggressively outward while still reacting to velocity input.
+
+Ghostly / Ether
+  diff=0.004,   visc=0.00008
+  Medium diffusion, minimal viscosity. Trails fade and dissolve softly.
+
+Ink Explosion
+  diff=0.001,   visc=0.0001,   dt=0.2
+  Fast time step + moderate diff = rapid blooming burst on inject.
+
+Thick Smoke
+  diff=0.001,   visc=0.06
+  Puffs hold volume, drift slowly, dissipate over several seconds.
+
+
+----------------------------------------------------------------------
+CURRENT CODE DEFAULT (for reference)
+----------------------------------------------------------------------
+  diff=0.001,   visc=0.1
+  Dense, moderately viscous. Sits somewhere between thick smoke and oil.
+
+
+----------------------------------------------------------------------
+TUNING TIPS
+----------------------------------------------------------------------
+- Start with N=32 when dialling in values -- much faster to iterate.
+- If the sim explodes (values blow up), reduce dt (e.g. 0.05) or visc.
+- Raising visc above ~1.0 with high dt can cause instability.
+- diff has almost no stability impact -- push it freely.
+- Injecting with a fast controller sweep at low visc gives turbulent chaos.
+- Injecting slowly at high visc gives smooth, painterly strokes.
