@@ -11,7 +11,9 @@ https://github.com/user-attachments/assets/0c116160-d052-4009-8f4d-ccdc20fbf657
 
 
 Steps:
+- Clone this repository `git clone https://github.com/jamescermak/2DFluidSolver`
 - Run fluid_solver.py as a Blender script (via VSCode Blender Dev add-on or in Blender directly)
+- In the CLI set **N <= 128** for best results, and select a preset
 - Go to Shader graph and under the 'fluid' material, add an attribute node.
 - In the attribute node, set domain to Geometry and type 'density' as the attribute.
 - Use that density attribute to drive any shader effect you want! Have fun
