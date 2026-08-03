@@ -17,8 +17,7 @@ Steps:
 - Go to Shader graph and under the 'fluid' material, add an attribute node.
 - In the attribute node, set domain to Geometry and type 'density' as the attribute.
 - Use that density attribute to drive any shader effect you want - watch the How To video above for ideas
-- When you move the controller I recommend locking the Z-axis out of influence, after you **G** to grab press **Shift + Z** and move around the controller
-- Have fun!
+- When you move the controller I recommend locking the Z-axis out of influence, after you **G** to grab press **Shift + Z** and move around the controller - Have fun!
 
 # Sample Node Graph and Geo Spreadsheet
 Your node graph and geo spreadsheet should look something like this
